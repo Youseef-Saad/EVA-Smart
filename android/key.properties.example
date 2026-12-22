@@ -1,0 +1,25 @@
+# android/key.properties.example
+#
+# Copy this file to android/key.properties and fill in your real values.
+# key.properties is gitignored — never commit the real file.
+#
+# Generate a new keystore:
+#   keytool -genkeypair -keystore android/app/keystore.jks \
+#           -alias eva-smart -keyalg RSA -keysize 4096 -validity 10000 \
+#           -dname "CN=Your Name, O=Your Org, C=SA"
+#
+# For CI/CD, set these environment variables instead of using this file:
+#   KEYSTORE_PATH   — absolute path to the .jks file on the CI agent
+#   STORE_PASSWORD  — keystore password
+#   KEY_ALIAS       — key alias (e.g. eva-smart)
+#   KEY_PASSWORD    — key password
+
+# Path to keystore relative to android/app/ directory
+storeFile=keystore.jks
+
+# The alias you provided when running keytool -genkeypair
+keyAlias=eva-smart
+
+# Passwords set during keystore generation
+storePassword=REPLACE_WITH_YOUR_STORE_PASSWORD
+keyPassword=REPLACE_WITH_YOUR_KEY_PASSWORD

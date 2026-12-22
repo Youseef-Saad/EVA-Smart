@@ -1,0 +1,564 @@
+{
+  "@@locale": "ar",
+
+  "appTitle": "EVA Smart",
+
+  "navHome": "الرئيسية",
+  "navAdd": "إضافة",
+  "navVoice": "صوت",
+  "navHistory": "السجل",
+  "navSettings": "الإعدادات",
+  "navRooms": "الغرف",
+  "navScenes": "المشاهد",
+  "navSchedules": "الجدولة",
+  "notifClearAll": "مسح الكل",
+  "notifEmpty": "لا توجد إشعارات",
+
+  "save": "حفظ",
+  "cancel": "إلغاء",
+  "delete": "حذف",
+  "edit": "تعديل",
+  "add": "إضافة",
+  "rename": "تعديل الاسم",
+  "close": "إغلاق",
+
+  "deviceOn": "شغّال",
+  "deviceOff": "مطفي",
+
+  "greeting": "مرحباً 👋",
+  "floorPlanTooltip": "مخطط المنزل",
+  "manageRoomsTooltip": "إدارة الغرف",
+  "allRoomsFilter": "الكل",
+  "unassignedFilter": "📦 بدون غرفة",
+  "quickScenes": "المشاهد السريعة",
+  "viewAll": "عرض الكل ←",
+  "networkConnected": "الشبكة متصلة",
+  "onlineCount": "{count} شغّال",
+  "@onlineCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "deviceTotalCount": "/ {count} جهاز",
+  "@deviceTotalCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "devicesSection": "الأجهزة",
+  "noDevicesYet": "لا توجد أجهزة بعد",
+  "addDeviceHint": "اضغط على إضافة لبدء ربط أجهزتك",
+  "addDevice": "إضافة جهاز",
+  "allDevicesAssigned": "جميع الأجهزة مخصصة لغرف",
+  "noDevicesInFilter": "لا توجد أجهزة في هذا التصفية",
+  "noDevicesInRoom": "لا توجد أجهزة في {roomName}",
+  "@noDevicesInRoom": {
+    "placeholders": {
+      "roomName": { "type": "String" }
+    }
+  },
+  "executingShort": "جاري...",
+  "tapToRun": "اضغط للتشغيل",
+  "nothingToExecute": "لا يوجد شيء لتنفيذه",
+  "scenePartialResult": "{success} نجح · {failed} فشل",
+  "@scenePartialResult": {
+    "placeholders": {
+      "success": { "type": "int" },
+      "failed": { "type": "int" }
+    }
+  },
+  "sceneExecuted": "تم تنفيذ \"{name}\" ✓",
+  "@sceneExecuted": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+
+  "roomsTitle": "الغرف",
+  "roomsSubtitle": "{rooms} غرفة · {devices} جهاز",
+  "@roomsSubtitle": {
+    "placeholders": {
+      "rooms": { "type": "int" },
+      "devices": { "type": "int" }
+    }
+  },
+  "addRoom": "غرفة جديدة",
+  "editRoom": "تعديل الغرفة",
+  "deleteRoom": "حذف الغرفة",
+  "openRoom": "فتح الغرفة",
+  "confirmDeleteRoom": "حذف \"{name}\"؟",
+  "@confirmDeleteRoom": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "willUnassignDevices": "سيتم إلغاء تخصيص {count} جهاز",
+  "@willUnassignDevices": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "turnAllOff": "إطفاء الكل",
+  "turnOffAll": "إيقاف الكل ({count} شغّال)",
+  "@turnOffAll": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "roomDeviceCount": "{count} جهاز",
+  "@roomDeviceCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "onCountBadge": "{count} شغّال",
+  "@onCountBadge": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "devicesSubtitle": "{devices} جهاز · {on} شغّال",
+  "@devicesSubtitle": {
+    "placeholders": {
+      "devices": { "type": "int" },
+      "on": { "type": "int" }
+    }
+  },
+  "noRoom": "بدون غرفة",
+  "unassignedSection": "بدون غرفة",
+  "dragHint": "اسحب الجهاز وأفلته فوق الغرفة المطلوبة",
+  "dragToAssign": "اسحب لتعيين غرفة",
+  "assignRoom": "تعيين",
+  "moveToAnotherRoom": "نقل إلى غرفة أخرى",
+  "removeFromRoom": "إزالة من الغرفة",
+  "moveDeviceTo": "نقل \"{name}\" إلى",
+  "@moveDeviceTo": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "deviceMovedTo": "تم نقل \"{device}\" إلى {room}",
+  "@deviceMovedTo": {
+    "placeholders": {
+      "device": { "type": "String" },
+      "room": { "type": "String" }
+    }
+  },
+  "allDevicesTurnedOff": "تم إيقاف جميع أجهزة {room}",
+  "@allDevicesTurnedOff": {
+    "placeholders": {
+      "room": { "type": "String" }
+    }
+  },
+  "noRoomsYet": "لا توجد غرف بعد",
+  "addRoomHint": "أضف غرفة لتنظيم أجهزتك",
+  "noDevicesInThisRoom": "لا توجد أجهزة في هذه الغرفة",
+  "roomNameLabel": "اسم الغرفة",
+  "roomNameHint": "مثال: غرفة النوم",
+  "iconLabel": "الأيقونة",
+  "colorLabel": "اللون",
+  "saveChanges": "حفظ التعديلات",
+  "createRoom": "إنشاء الغرفة",
+
+  "scenesTitle": "المشاهد",
+  "scenesSubtitle": "{custom} مشهد مخصص · {builtin} جاهز",
+  "@scenesSubtitle": {
+    "placeholders": {
+      "custom": { "type": "int" },
+      "builtin": { "type": "int" }
+    }
+  },
+  "addScene": "مشهد جديد",
+  "editScene": "تعديل المشهد",
+  "deleteScene": "حذف المشهد",
+  "confirmDeleteScene": "حذف \"{name}\"؟",
+  "@confirmDeleteScene": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "cannotUndo": "لا يمكن التراجع عن هذا الإجراء",
+  "runScene": "تشغيل",
+  "runningScene": "جاري التنفيذ...",
+  "builtInBadge": "جاهز",
+  "builtInSection": "مشاهد جاهزة",
+  "noScenesYet": "لا توجد مشاهد",
+  "addSceneHint": "اضغط + لإنشاء مشهد مخصص",
+  "scenesDeviceCount": "{count} جهاز",
+  "@scenesDeviceCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "sceneSleepSubtitle": "إيقاف جميع الأجهزة",
+  "sceneMorningSubtitle": "تشغيل النوم والمطبخ",
+  "sceneCinemaSubtitle": "إيقاف الإضاءة",
+  "sceneLeavingSubtitle": "إيقاف كل شيء",
+  "sceneAutoSubtitle": "مشهد تلقائي",
+  "sceneNameLabel": "اسم المشهد",
+  "sceneNameHint": "مثال: وقت الاسترخاء",
+  "deviceActionsLabel": "إجراءات الأجهزة",
+  "deviceActionsHint": "اختر ما يحدث لكل جهاز عند تشغيل المشهد",
+  "devicesSelectedCount": "{count} جهاز مُختار",
+  "@devicesSelectedCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "noDevicesAdded": "لا توجد أجهزة مضافة",
+  "scenePreviewLabel": "معاينة",
+  "sceneNameRequired": "يرجى إدخال اسم للمشهد",
+  "saveScene": "حفظ المشهد",
+  "actionOff": "إطفاء",
+  "actionOn": "تشغيل",
+
+  "floorPlanTitle": "مخطط المنزل",
+  "floorPlanEmpty": "أضف غرف من شاشة الغرف لعرض المخطط",
+  "floorPlanEmptyTitle": "لا توجد غرف لعرضها",
+  "floorPlanEmptySubtitle": "أضف غرف من شاشة الغرف\nلرؤية مخطط منزلك هنا",
+  "goToRooms": "إدارة الغرف",
+  "liveIndicator": "مباشر",
+  "devicesOnLegend": "أجهزة شغّالة",
+  "devicesOffLegend": "أجهزة مطفية",
+  "pinchZoomHint": "قرّب · بعّد · اسحب",
+  "floorPlanHeaderSubtitle": "{rooms} غرفة · {on} شغّال من {total} جهاز",
+  "@floorPlanHeaderSubtitle": {
+    "placeholders": {
+      "rooms": { "type": "int" },
+      "on": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+
+  "settingsTitle": "الإعدادات",
+  "generalSection": "خيارات عامة",
+  "autoRefreshLabel": "تحديث تلقائي للحالة",
+  "languageLabel": "اللغة",
+  "arabicOption": "العربية",
+  "englishOption": "English",
+  "aboutSection": "حول",
+  "aboutText": "EVA Smart v1.0\n\nتم التطوير مع فريق EVA كمشروع تخرج.",
+  "aboutDevText": "تم التطوير مع فريق EVA كمشروع تخرج.",
+
+  "turnOn": "تشغيل",
+  "turnOff": "إيقاف",
+  "renameDevice": "تعديل الاسم",
+  "deleteDevice": "حذف",
+
+  "favoritesSection": "المفضلة",
+  "noFavorites": "لا توجد مفضلة بعد",
+  "addFavoritesHint": "اضغط ★ على بطاقة الجهاز للإضافة",
+  "totalDevicesLabel": "الإجمالي",
+  "onlineDevicesLabel": "متصلة",
+  "offlineDevicesLabel": "غير متصلة",
+  "lastSeenLabel": "آخر ظهور",
+  "neverSeen": "لم يُرَ قط",
+  "refreshLabel": "تحديث",
+  "recentActivitySection": "النشاط الأخير",
+  "noRecentActivity": "لا يوجد نشاط حديث",
+  "viewGridTooltip": "شبكة",
+  "viewListTooltip": "قائمة",
+  "addedToFavorites": "تمت الإضافة للمفضلة",
+  "removedFromFavorites": "تمت الإزالة من المفضلة",
+  "refreshedMessage": "تم تحديث الأجهزة",
+
+  "voiceTitle": "المساعد الصوتي",
+  "voiceReadyHint": "قل \"هاي إيفا\" للتفعيل",
+  "voiceTapHint": "أو اضغط للتحدث",
+  "voiceListeningHint": "أستمع… تكلم الآن",
+  "voiceProcessingHint": "جاري المعالجة…",
+  "voiceSpeakingHint": "إيفا تتكلم",
+  "voiceStatusReady": "جاهز",
+  "voiceStatusListening": "يستمع",
+  "voiceStatusProcessing": "يعالج",
+  "voiceStatusSpeaking": "يتكلم",
+  "voiceYouLabel": "أنت",
+  "voiceEvaLabel": "إيفا",
+  "voiceNoMic": "الميكروفون غير متاح",
+  "voiceSuggestTurnOnAll": "اشغل الكل",
+  "voiceSuggestTurnOffAll": "اطفي الكل",
+  "voiceSuggestWhatsOn": "ماهو شغال؟",
+  "voiceSuggestSleep": "وضع النوم",
+  "voiceSuggestCinema": "وضع السينما",
+  "voiceSuggestMorning": "صباح الخير",
+
+  "profileSection": "الملف الشخصي",
+  "userNameLabel": "اسمك",
+  "userNameHint": "مثال: أحمد",
+  "editProfile": "تعديل الاسم",
+  "appearanceSection": "المظهر",
+  "darkModeLabel": "الوضع الداكن",
+  "notificationsSection": "الإشعارات",
+  "notificationsToggle": "تفعيل الإشعارات",
+  "fcmTokenSection": "رمز الإشعارات",
+  "fcmTokenCopied": "تم نسخ الرمز",
+  "firebaseNotConfigured": "أضف google-services.json لتفعيل الإشعارات",
+  "dangerSection": "البيانات",
+  "resetAppData": "إعادة تعيين التطبيق",
+  "resetAppConfirm": "إعادة تعيين جميع بيانات التطبيق؟",
+  "resetAppWarning": "سيتم حذف جميع الأجهزة والغرف والمشاهد والسجلات.",
+  "resetConfirmButton": "إعادة تعيين",
+  "resetSuccessMessage": "تم مسح بيانات التطبيق",
+
+  "schedulesTitle": "الجدولة",
+  "schedulesSubtitle": "{active} نشطة · {total} إجمالي",
+  "@schedulesSubtitle": {
+    "placeholders": {
+      "active": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+  "schedulesTooltip": "الجدولة",
+  "noSchedulesYet": "لا توجد جدولة بعد",
+  "noSchedulesHint": "اضغط + لجدولة أجهزة أو مشاهد أو غرف",
+  "noActiveSchedules": "لا توجد جدولة نشطة",
+  "addSchedule": "جدولة جديدة",
+  "createSchedule": "إنشاء جدولة",
+  "editSchedule": "تعديل الجدولة",
+  "deleteSchedule": "حذف الجدولة",
+  "confirmDeleteSchedule": "حذف \"{name}\"؟",
+  "@confirmDeleteSchedule": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "scheduleEnabled": "تم تفعيل الجدولة",
+  "scheduleDisabled": "تم تعطيل الجدولة",
+  "scheduleActiveTab": "نشطة",
+  "scheduleAllTab": "الكل",
+  "scheduleNextRunLabel": "التشغيل القادم",
+  "scheduleLastRunLabel": "آخر تشغيل",
+  "scheduleNeverRan": "لم تُنفَّذ بعد",
+  "scheduleNameLabel": "الاسم",
+  "scheduleNameHint": "مثال: إطفاء الأضواء ليلاً",
+  "scheduleNameRequired": "أدخل اسماً للجدولة",
+  "scheduleTargetTypeLabel": "يتحكم بـ",
+  "scheduleTypeDevice": "جهاز",
+  "scheduleTypeScene": "مشهد",
+  "scheduleTypeRoom": "غرفة",
+  "scheduleTargetLabel": "اختر الهدف",
+  "scheduleNoTargets": "لا توجد عناصر",
+  "scheduleActionLabel": "الإجراء",
+  "scheduleActionOn": "تشغيل",
+  "scheduleActionOff": "إيقاف",
+  "scheduleRepeatLabel": "التكرار",
+  "scheduleRepeatOnce": "مرة واحدة",
+  "scheduleRepeatDaily": "يومياً",
+  "scheduleRepeatWeekly": "أسبوعياً",
+  "scheduleRepeatCountdown": "عدّ تنازلي",
+  "scheduleTimeLabel": "الوقت",
+  "scheduleDateLabel": "التاريخ",
+  "scheduleWeekdaysLabel": "الأيام",
+  "scheduleCountdownLabel": "إيقاف بعد",
+  "scheduleCountdownMinutes": "{n} دقيقة",
+  "@scheduleCountdownMinutes": {
+    "placeholders": {
+      "n": { "type": "int" }
+    }
+  },
+  "scheduleSunTriggerLabel": "استخدام وقت الشمس",
+  "scheduleSunrise": "شروق الشمس",
+  "scheduleSunset": "غروب الشمس",
+  "scheduleSunOffsetLabel": "الإزاحة (دقائق)",
+  "scheduleTimeModeFixed": "وقت محدد",
+  "scheduleTimeSun": "حدث شمسي",
+  "scheduleCreated": "تم إنشاء الجدولة",
+  "scheduleUpdated": "تم تحديث الجدولة",
+  "saveSchedule": "حفظ",
+  "scheduleCountdownActive": "نشط · متبقي {m} دقيقة",
+  "@scheduleCountdownActive": {
+    "placeholders": {
+      "m": { "type": "int" }
+    }
+  },
+  "scheduleRepeatDesc": "{repeat} · {time}",
+  "@scheduleRepeatDesc": {
+    "placeholders": {
+      "repeat": { "type": "String" },
+      "time": { "type": "String" }
+    }
+  },
+  "tapForDetails": "اضغط للتفاصيل",
+  "tapToOpen": "اضغط للفتح",
+  "addToFavorites": "أضف إلى المفضلة",
+  "removeFromFavorites": "أزل من المفضلة",
+  "errorLabel": "خطأ",
+
+  "pairingTitle": "إضافة جهاز",
+  "pairingSubtitle": "أضف أجهزتك الذكية واستمتع بتحكم كامل",
+  "pairingFirstTimeTitle": "الإعداد لأول مرة",
+  "pairingFirstTimeSub": "وصّل جهاز EVA Smart بالـ WiFi لأول مرة",
+  "pairingAddDeviceTitle": "إضافة جهاز",
+  "pairingAddDeviceSub": "بحث تلقائي عن أجهزة Tasmota على الشبكة",
+  "pairingSameWifiHint": "جميع الأجهزة يجب أن تكون على نفس الـ WiFi",
+  "pairingScanTitle": "البحث عن الأجهزة",
+  "pairingScanSub": "جاري مسح الشبكة المحلية بحثاً عن أجهزة Tasmota",
+  "pairingScanInProgress": "جاري المسح...",
+  "pairingScanScanned": "تم فحص {scanned} من {total}",
+  "@pairingScanScanned": {
+    "placeholders": {
+      "scanned": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+  "pairingManualEntry": "إدخال يدوي",
+  "pairingNoDeviceTitle": "لم يتم العثور على أجهزة",
+  "pairingNoDeviceSub": "تأكد أن الجهاز شغال وهيطلع شبكة tasmota-XXXX",
+  "pairingScanAgain": "مسح مرة أخرى",
+  "pairingSelectTitle": "اختر الجهاز",
+  "pairingSelectSub": "تم العثور على {count} جهاز",
+  "@pairingSelectSub": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "pairingTapToConnect": "اضغط للاتصال",
+  "pairingConnecting": "جاري الاتصال...",
+  "pairingConnectingTitle": "الاتصال بالجهاز",
+  "pairingConfiguring": "جاري الإعداد...",
+  "pairingConfiguringTitle": "إعداد الجهاز",
+  "pairingManualTitle": "اتصل يدوياً",
+  "pairingManualSub": "الاتصال التلقائي فشل\nاتصل بـ {ssid} من إعدادات الـ WiFi",
+  "@pairingManualSub": {
+    "placeholders": {
+      "ssid": { "type": "String" }
+    }
+  },
+  "pairingStep1": "افتح إعدادات الـ WiFi",
+  "pairingStep2": "اتصل بـ {ssid}",
+  "@pairingStep2": {
+    "placeholders": {
+      "ssid": { "type": "String" }
+    }
+  },
+  "pairingStep3": "الباسورد: فاضي (بدون باسورد)",
+  "pairingStep4": "ارجع للـ app واضغط تأكيد",
+  "pairingOpenWifi": "فتح WiFi Settings",
+  "pairingConfirmedBtn": "متصلت ✓ تأكيد",
+  "pairingEnterInfoTitle": "تفاصيل الجهاز",
+  "pairingEnterInfoSub": "أدخل معلومات الجهاز لإكمال الربط",
+  "pairingDeviceNameLabel": "اسم الجهاز",
+  "pairingDeviceNameHint": "مثال: مصباح الصالة",
+  "pairingSsidLabel": "اسم الشبكة (SSID)",
+  "pairingSsidHint": "اسم الـ WiFi بتاعك",
+  "pairingPasswordLabel": "باسورد الشبكة",
+  "pairingPasswordHint": "باسورد الـ WiFi",
+  "pairingRoomLabel": "الغرفة",
+  "pairingIconLabel": "الأيقونة",
+  "pairingConfigureBtn": "ربط الجهاز",
+  "pairingSsidRequired": "اسم الشبكة مطلوب!",
+  "pairingDoneTitle": "تم الربط بنجاح! 🎉",
+  "pairingDoneSub": "تم إضافة {name} إلى منزلك الذكي",
+  "@pairingDoneSub": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "pairingDeviceWillAppear": "الجهاز هيظهر في الرئيسية بعد ما يتصل",
+  "pairingAddAnother": "إضافة جهاز آخر",
+  "pairingGoHome": "الذهاب للرئيسية",
+  "pairingAddScreenTitle": "إضافة جهاز",
+  "pairingDiscoveredDevices": "الأجهزة المكتشفة",
+  "pairingNoDevicesFound": "لم يتم العثور على أجهزة",
+  "pairingNoDevicesFoundSub": "تأكد إن الجهاز متصل بنفس الـ WiFi",
+  "pairingDeviceKeyLabel": "Device Key",
+  "pairingDeviceKeyHint": "الـ key من وقت الإعداد الأول",
+  "pairingAddBtn": "إضافة الجهاز ✓",
+  "pairingConnectedBadge": "متصل",
+  "pairingSelectHint": "اختر",
+  "pairingAddSuccess": "تم إضافة الجهاز بنجاح! 🎉",
+  "pairingManualDialogTitle": "اتصل بالشبكة يدوياً",
+  "pairingManualDialogBody": "الاتصال التلقائي فشل\nاتصل يدوياً بشبكة:",
+  "pairingManualDialogReturn": "ثم ارجع للـ app واضغط متابعة",
+  "pairingOpenSettings": "فتح الإعدادات",
+  "pairingContinue": "متابعة",
+  "pairingWifiRequired": "يجب الاتصال بشبكة \"{ssid}\" أولاً",
+  "@pairingWifiRequired": {
+    "placeholders": {
+      "ssid": { "type": "String" }
+    }
+  },
+  "pairingRoomLiving": "الصالة",
+  "pairingRoomBedroom": "غرفة النوم",
+  "pairingRoomKitchen": "المطبخ",
+  "pairingRoomBathroom": "الحمام",
+  "pairingRoomKids": "غرفة الأطفال",
+
+  "historyTitle": "سجل الأوامر",
+  "historyEmpty": "لا يوجد سجلات حتى الآن.",
+  "historyViaVoice": "{action} عبر الصوت",
+  "@historyViaVoice": {
+    "placeholders": {
+      "action": { "type": "String" }
+    }
+  },
+  "historyManually": "{action} يدوياً",
+  "@historyManually": {
+    "placeholders": {
+      "action": { "type": "String" }
+    }
+  },
+
+  "statsDevices": "أجهزة",
+  "statsScenes": "مشاهد",
+  "statsSchedules": "جداول",
+
+  "splashTagline": "نظام المنزل الذكي",
+
+  "scheduleToday": "اليوم",
+  "scheduleTomorrow": "غداً",
+  "scheduleAm": "ص",
+  "schedulePm": "م",
+  "scheduleMinuteAbbr": "د",
+  "scheduleMinuteUnit": "دقيقة",
+  "scheduleEnableToggle": "تفعيل الجدولة",
+  "scheduleSelectWeekday": "اختر يوماً واحداً على الأقل",
+  "scheduleCountdownRange": "1 دقيقة — 4 ساعات",
+
+  "greetingMorning": "صباح الخير،",
+  "greetingAfternoon": "طاب يومك،",
+  "greetingEvening": "مساء الخير،",
+  "dashboardConnected": "المنزل · متصل",
+  "view3D": "ثلاثي",
+  "roomStatusOff": "مغلق",
+  "noDevicesConnected": "لا توجد أجهزة",
+  "devicesActiveCount": "{active}/{total} نشط",
+  "@devicesActiveCount": {
+    "placeholders": {
+      "active": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+  "camerasSection": "الكاميرات",
+  "camerasSubtitleAr": "الكاميرات المباشرة",
+  "newLabel": "جديد",
+  "onlineLabel": "متصلة",
+  "homeCalm": "المنزل هادئ",
+  "devicesWorkingNow": "تعمل الآن",
+  "allSystemsNominal": "جميع الأنظمة سليمة.",
+  "talkToEva": "تحدث إلى إيفا",
+  "metricInside": "الداخل",
+  "metricOutside": "الخارج",
+  "metricAir": "الهواء",
+  "metricAirExcellent": "ممتاز",
+  "sceneTapActivate": "اضغط للتفعيل",
+  "sceneOnTapDeactivate": "نشط · اضغط لإيقاف",
+
+  "devicePlural": "{count, plural, =1{جهاز} =2{جهازان} few{أجهزة} many{جهازاً} other{جهازاً}}",
+  "@devicePlural": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "cameraNoSignal": "لا إشارة",
+  "cameraTapToConnect": "اضغط للاتصال",
+  "cameraFrontDoor": "الباب الأمامي",
+  "cameraLivingRoom": "الصالة",
+  "cameraGarage": "الجراج",
+  "cameraGarden": "الحديقة",
+
+  "sceneSleepName": "وضع النوم",
+  "sceneMorningName": "صباح الخير",
+  "sceneCinemaName": "وضع السينما",
+  "sceneLeavingName": "مغادرة المنزل"
+}

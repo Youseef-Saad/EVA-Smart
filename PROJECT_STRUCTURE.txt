@@ -1,0 +1,698 @@
+═══════════════════════════════════════════════════════════════════════════════
+                         EVA SMART - PROJECT DOCUMENTATION
+                    Smart Home Automation App with Voice Control
+═══════════════════════════════════════════════════════════════════════════════
+
+OVERVIEW:
+─────────
+EVA Smart هو تطبيق flutter متخصص لإدارة الأجهزة الذكية المنزلية (Tasmota devices)
+يتضمن التطبيق على ميزات:
+  • التحكم بالأجهزة عن طريق الواجهة الرسومية
+  • اكتشاف تلقائي للأجهزة على الشبكة المحلية
+  • التحكم الصوتي (Voice Commands) بالعربية والإنجليزية
+  • سجل الأوامر والعمليات
+  • إعدادات مرنة للتطبيق
+
+═══════════════════════════════════════════════════════════════════════════════
+                              DIRECTORY STRUCTURE
+═══════════════════════════════════════════════════════════════════════════════
+
+c:\Users\3MK_JO\eva_smart\
+├── lib/                                    [Main application code]
+│   ├── main.dart                          [App entry point & initialization]
+│   ├── core/
+│   │   ├── constants/
+│   │   │   ├── app_colors.dart            [Color palette definitions]
+│   │   │   └── app_theme.dart             [Light & Dark theme config]
+│   │   ├── database/
+│   │   │   └── hive_service.dart          [Hive local database wrapper]
+│   │   ├── network/
+│   │   │   ├── tasmota_api.dart           [HTTP API communication layer]
+│   │   │   └── network_scanner.dart       [LAN device discovery]
+│   │   └── voice/
+│   │       └── voice_matcher.dart         [Voice command fuzzy matching]
+│   ├── models/
+│   │   ├── device.dart                    [Device data model + Hive adapter]
+│   │   ├── device.g.dart                  [Generated Hive adapter for Device]
+│   │   ├── command_log.dart               [Command history model]
+│   │   └── command_log.g.dart             [Generated Hive adapter for logs]
+│   ├── shared/
+│   │   └── providers.dart                 [Riverpod state management]
+│   └── features/
+│       ├── dashboard/
+│       │   ├── dashboard_screen.dart      [Main navigation hub]
+│       │   └── device_card.dart           [Device UI card component]
+│       ├── pairing/
+│       │   └── pairing_screen.dart        [Device pairing/addition wizard]
+│       ├── voice/
+│       │   └── voice_screen.dart          [Voice control interface]
+│       ├── history/
+│       │   └── history_screen.dart        [Command history view]
+│       └── settings/
+│           └── settings_screen.dart       [App settings panel]
+├── android/                                [Android native config]
+│   └── app/src/main/
+│       └── AndroidManifest.xml            [Permissions & cleartext traffic]
+├── ios/                                    [iOS native config]
+│   └── Runner/
+│       └── Info.plist                     [Microphone & network permissions]
+├── pubspec.yaml                            [Package dependencies & config]
+├── analysis_options.yaml                   [Lint rules]
+└── README.md                               [Project readme]
+
+═══════════════════════════════════════════════════════════════════════════════
+                              FILE SPECIFICATIONS
+═══════════════════════════════════════════════════════════════════════════════
+
+📄 lib/main.dart
+─────────────────
+المسار: c:\Users\3MK_JO\eva_smart\lib\main.dart
+الدور: نقطة دخول التطبيق
+الحجم: ~28 سطر
+
+الكود:
+─────
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:hive_flutter/hive_flutter.dart';
+
+import 'core/constants/app_theme.dart';
+import 'core/database/hive_service.dart';
+import 'features/dashboard/dashboard_screen.dart';
+
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Hive.initFlutter();
+  await HiveService.openBoxes();
+  runApp(const ProviderScope(child: MyApp()));
+}
+
+class MyApp extends ConsumerWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    return MaterialApp(
+      title: 'EVA Smart',
+      theme: AppTheme.light,
+      darkTheme: AppTheme.dark,
+      home: const DashboardScreen(),
+    );
+  }
+}
+
+الوظائف:
+   • تهيئة Flutter وـ Hive database
+   • تعريف Riverpod ProviderScope
+   • تحديد التيم (Light/Dark)
+   • تعيين DashboardScreen كـ home
+
+───────────────────────────────────────────────────────────────────────────────
+
+📄 lib/core/constants/app_colors.dart
+──────────────────────────────────────
+المسار: c:\Users\3MK_JO\eva_smart\lib\core\constants\app_colors.dart
+الدور: تعريف الألوان الموحدة للتطبيق
+الحجم: ~13 سطر
+
+الكود:
+─────
+import 'package:flutter/material.dart';
+
+class AppColors {
+  static const bg = Color(0xFF0A0F1E);           // خلفية داكنة
+  static const surface = Color(0xFF111827);      // سطح عنصر
+  static const surface2 = Color(0xFF1A2235);     // سطح ثانوي
+  static const accent = Color(0xFF00D4FF);       // أزرق سماوي (مميز)
+  static const purple = Color(0xFF7C3AED);       // بنفسجي
+  static const green = Color(0xFF10B981);        // أخضر (نجاح)
+  static const red = Color(0xFFEF4444);          // أحمر (خطأ)
+  static const text = Color(0xFFF1F5F9);         // نص أساسي
+  static const textSecondary = Color(0xFF94A3B8);// نص ثانوي
+  static const border = Color(0xFF1E2D45);       // حدود
+}
+
+الاستخدام:
+   • AppColors.bg → خلفيات الشاشات
+   • AppColors.accent → أزرار وعناصر مميزة
+   • AppColors.red → رسائل خطأ وحالات خطرة
+   • AppColors.green → رسائل نجاح
+   • AppColors.textSecondary → نصوص ثانوية
+
+───────────────────────────────────────────────────────────────────────────────
+
+📄 lib/core/constants/app_theme.dart
+─────────────────────────────────────
+المسار: c:\Users\3MK_JO\eva_smart\lib\core\constants\app_theme.dart
+الدور: تعريف themes اللايت والداك
+الحجم: ~56 سطر
+
+الكود (ملخص):
+────────────
+class AppTheme {
+  static ThemeData get light => ThemeData(
+    brightness: Brightness.light,
+    scaffoldBackgroundColor: Colors.white,
+    colorScheme: const ColorScheme.light(...),
+    textTheme: GoogleFonts.cairoTextTheme(...),
+    appBarTheme: const AppBarTheme(...)
+  );
+
+  static ThemeData get dark => ThemeData(
+    brightness: Brightness.dark,
+    scaffoldBackgroundColor: AppColors.bg,
+    colorScheme: const ColorScheme.dark(...),
+    textTheme: GoogleFonts.cairoTextTheme(...),
+    appBarTheme: const AppBarTheme(...)
+  );
+}
+
+المميزات:
+   • استخدام خط Cairo من google_fonts
+   • تكوين AppBar موحد
+   • ألوان متسقة عبر التطبيق
+
+───────────────────────────────────────────────────────────────────────────────
+
+📄 lib/core/database/hive_service.dart
+───────────────────────────────────────
+المسار: c:\Users\3MK_JO\eva_smart\lib\core\database\hive_service.dart
+الدور: غلاف Hive للتخزين المحلي
+الحجم: ~42 سطر
+
+الكود (ملخص):
+────────────
+class HiveService {
+  static const _devicesBox = 'devices';
+  static const _logsBox = 'command_logs';
+
+  static Future<void> openBoxes() async {
+    Hive.registerAdapter(DeviceAdapter());
+    Hive.registerAdapter(CommandLogAdapter());
+    await Hive.openBox<Device>(_devicesBox);
+    await Hive.openBox<CommandLog>(_logsBox);
+  }
+
+  // Device CRUD operations
+  static Future<void> addDevice(Device device) async {...}
+  static Future<void> deleteDevice(String id) async {...}
+  static Future<void> updateDevice(Device device) async {...}
+  static List<Device> getDevices() {...}
+
+  // Log operations
+  static Future<void> addLog(CommandLog log) async {...}
+  static List<CommandLog> getLogs() {...}
+}
+
+الوظائف:
+   • تسجيل Hive adapters
+   • فتح صناديق البيانات (boxes)
+   • عمليات CRUD على الأجهزة
+   • حفظ وقراءة سجل الأوامر
+
+───────────────────────────────────────────────────────────────────────────────
+
+📄 lib/core/network/tasmota_api.dart
+──────────────────────────────────────
+المسار: c:\Users\3MK_JO\eva_smart\lib\core\network\tasmota_api.dart
+الدور: الاتصال بأجهزة Tasmota عبر HTTP
+الحجم: ~89 سطر
+
+الكود (ملخص):
+────────────
+enum DeviceError { offline, timeout, invalidResponse, unknown }
+
+class TasmotaResult<T> {
+  final T? data;
+  final DeviceError? error;
+  final bool success;
+
+  TasmotaResult.ok(this.data) : success = true, error = null;
+  TasmotaResult.err(this.error) : success = false, data = null;
+}
+
+class TasmotaApi {
+  static const _timeout = Duration(seconds: 5);
+
+  static Future<TasmotaResult<bool>> setPower(String ip, bool on) async {...}
+  static Future<TasmotaResult<bool>> getStatus(String ip) async {...}
+  static Future<bool> provisionDevice({
+    required String ssid,
+    required String password,
+  }) async {...}
+  static String errorMessage(DeviceError error) {...}
+}
+
+الوظائف:
+   • setPower: تشغيل/إيقاف جهاز
+   • getStatus: قراءة حالة الجهاز
+   • provisionDevice: ربط جهاز بالشبكة (AP mode)
+   • errorMessage: رسائل خطأ بالعربية
+
+───────────────────────────────────────────────────────────────────────────────
+
+📄 lib/core/network/network_scanner.dart
+──────────────────────────────────────────
+المسار: c:\Users\3MK_JO\eva_smart\lib\core\network\network_scanner.dart
+الدور: اكتشاف أجهزة Tasmota على الشبكة المحلية
+الحجم: ~103 سطر
+
+الكود (ملخص):
+────────────
+class DiscoveredDevice {
+  final String ip;
+  final String name;
+  final String firmwareVersion;
+  final bool isOn;
+}
+
+class NetworkScanner {
+  static const _timeout = Duration(milliseconds: 600);
+  static const _concurrency = 30;
+
+  static Future<String?> getSubnet() async {...}
+  
+  static Stream<DiscoveredDevice> scan({
+    String? subnet,
+    void Function(int scanned, int total)? onProgress,
+  }) async* {...}
+
+  static Future<DiscoveredDevice?> _checkDevice(String ip) async {...}
+}
+
+المميزات:
+   • اكتشاف تلقائي للـ subnet من الموبايل
+   • مسح متوازي (batch processing) بـ 30 concurrent requests
+   • Stream-based real-time updates
+   • Progress callback أثناء المسح
+
+───────────────────────────────────────────────────────────────────────────────
+
+📄 lib/core/voice/voice_matcher.dart
+──────────────────────────────────────
+المسار: c:\Users\3MK_JO\eva_smart\lib\core\voice\voice_matcher.dart
+الدور: مطابقة الأوامر الصوتية مع الأجهزة
+الحجم: ~134 سطر
+
+الكود (ملخص):
+────────────
+class VoiceMatcher {
+  static List<Device> findDevices(String text, List<Device> devices) {...}
+  
+  static int _matchScore(String text, Device device) {
+    // يحسب score بناءً على:
+    // - مطابقة اسم الجهاز (score: 10)
+    // - مطابقة جزئية (score: 5)
+    // - مطابقة الغرفة (score: 4, 2)
+    // - نوع الجهاز بالأيقونة (score: 3)
+  }
+  
+  static int _matchDeviceType(String text, String icon) {...}
+  static bool? extractAction(String text) {...}
+  static String _normalize(String text) {...}
+  static bool _containsAny(String text, List<String> keywords) {...}
+}
+
+المميزات:
+   • إعادة تحديد الأوامر (Normalize): تحويل أشكال متعددة للحروف العربية
+   • fuzzy matching للأجهزة بناءً على الاسم والغرفة والنوع
+   • استخراج الفعل: تشغيل (true) أم إيقاف (false)
+   • دعم أوامر بالعربية والإنجليزية
+
+───────────────────────────────────────────────────────────────────────────────
+
+📄 lib/models/device.dart
+───────────────────────────
+المسار: c:\Users\3MK_JO\eva_smart\lib\models\device.dart
+الدور: نموذج بيانات الجهاز
+الحجم: ~33 سطر
+
+الكود:
+─────
+import 'package:hive/hive.dart';
+
+part 'device.g.dart';
+
+@HiveType(typeId: 0)
+class Device extends HiveObject {
+  @HiveField(0) late String id;           // معرّف فريد
+  @HiveField(1) late String name;         // اسم الجهاز
+  @HiveField(2) late String ip;           // عنوان IP
+  @HiveField(3) late String room;         // الغرفة
+  @HiveField(4) late String icon;         // أيقونة (emoji)
+  @HiveField(5) late bool isOn;           // حالة التشغيل
+  @HiveField(6) late DateTime addedAt;    // وقت الإضافة
+
+  Device({
+    required this.id,
+    required this.name,
+    required this.ip,
+    required this.room,
+    this.icon = '🔌',
+    this.isOn = false,
+    DateTime? addedAt,
+  }) : addedAt = addedAt ?? DateTime.now();
+}
+
+الحقول:
+   • id: UUID فريد لكل جهاز
+   • name: اسم مخصص (مثل "نور الصالة")
+   • ip: عنوان IP للتواصل
+   • room: اسم الغرفة
+   • icon: emoji يمثل نوع الجهاز
+   • isOn: حالة التشغيل الحالية
+   • addedAt: timestamp إضافة الجهاز
+
+───────────────────────────────────────────────────────────────────────────────
+
+📄 lib/models/command_log.dart
+───────────────────────────────
+المسار: c:\Users\3MK_JO\eva_smart\lib\models\command_log.dart
+الدور: سجل الأوامر المنفذة
+الحجم: ~30 سطر
+
+الكود:
+─────
+import 'package:hive/hive.dart';
+
+part 'command_log.g.dart';
+
+@HiveType(typeId: 1)
+class CommandLog extends HiveObject {
+  @HiveField(0) late String id;                // معرّف فريد
+  @HiveField(1) late String deviceId;          // ID الجهاز
+  @HiveField(2) late String deviceName;        // اسم الجهاز
+  @HiveField(3) late String action;            // 'ON' أو 'OFF'
+  @HiveField(4) late String? voiceText;        // النص الصوتي الأصلي (اختياري)
+  @HiveField(5) late DateTime timestamp;       // وقت التنفيذ
+
+  CommandLog({
+    required this.id,
+    required this.deviceId,
+    required this.deviceName,
+    required this.action,
+    this.voiceText,
+    DateTime? timestamp,
+  }) : timestamp = timestamp ?? DateTime.now();
+}
+
+الاستخدام:
+   • تسجيل كل أمر يتم تنفيذه على الأجهزة
+   • تتبع الأوامر الصوتية مع النص الأصلي
+   • عرض السجل في History screen
+
+───────────────────────────────────────────────────────────────────────────────
+
+📄 lib/shared/providers.dart
+─────────────────────────────
+المسار: c:\Users\3MK_JO\eva_smart\lib\shared\providers.dart
+الدور: إدارة الحالة باستخدام Riverpod
+الحجم: ~164 سطر
+
+الكود (ملخص):
+────────────
+class DeviceState {
+  final List<Device> devices;
+  final Map<String, DeviceError> errors;
+  final Set<String> loading;
+  final bool autoRefresh;
+
+  const DeviceState({...});
+  DeviceState copyWith({...});
+}
+
+class DevicesNotifier extends StateNotifier<DeviceState> {
+  Future<void> addDevice(Device device) async {...}
+  Future<void> removeDevice(String id) async {...}
+  Future<void> toggleDevice(Device device) async {...}
+  Future<void> renameDevice(Device device, String newName) async {...}
+  Future<void> refreshStatus() async {...}
+  void toggleAutoRefresh(bool enabled) {...}
+}
+
+final devicesProvider = StateNotifierProvider<DevicesNotifier, DeviceState>(...);
+
+class LogsNotifier extends StateNotifier<List<CommandLog>> {
+  Future<void> addLog(CommandLog log) async {...}
+  void refresh() {...}
+}
+
+final logsProvider = StateNotifierProvider<LogsNotifier, List<CommandLog>>(...);
+final languageProvider = StateProvider<String>(...);
+
+المميزات:
+   • DeviceState يتضمن: devices, errors, loading status, autoRefresh flag
+   • DevicesNotifier: يدير عمليات CRUD والتحديث التلقائي
+   • LogsNotifier: يدير سجل الأوامر
+   • auto-refresh كل 30 ثانية (قابل للتعطيل)
+
+───────────────────────────────────────────────────────────────────────────────
+
+📄 lib/features/dashboard/dashboard_screen.dart
+────────────────────────────────────────────────
+المسار: c:\Users\3MK_JO\eva_smart\lib\features\dashboard\dashboard_screen.dart
+الدور: شاشة التنقل الرئيسية
+الحجم: ~103 سطر
+
+الكود (ملخص):
+────────────
+class DashboardScreen extends ConsumerStatefulWidget {
+  @override
+  ConsumerState<DashboardScreen> createState() => _DashboardScreenState();
+}
+
+class _DashboardScreenState extends ConsumerState<DashboardScreen> {
+  int _currentIndex = 0;
+  late final List<Widget> _pages = [
+    _HomeTab(),
+    PairingScreen(),
+    VoiceScreen(),
+    HistoryScreen(),
+    SettingsScreen(),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: _pages[_currentIndex],
+      bottomNavigationBar: BottomNavigationBar(
+        items: [...],
+        currentIndex: _currentIndex,
+        onTap: (idx) => setState(() => _currentIndex = idx),
+      ),
+    );
+  }
+}
+
+class _HomeTab extends ConsumerWidget {
+  // عرض شبكة الأجهزة أو رسالة فارغة
+}
+
+المميزات:
+   • 5 tabs: Home, Pairing, Voice, History, Settings
+   • Home tab: عرض الأجهزة في شبكة (Grid)
+   • Bottom navigation للتنقل بين الشاشات
+
+───────────────────────────────────────────────────────────────────────────────
+
+📄 lib/features/dashboard/device_card.dart
+────────────────────────────────────────────
+المسار: c:\Users\3MK_JO\eva_smart\lib\features\dashboard\device_card.dart
+الدور: بطاقة الجهاز الفردية
+الحجم: ~289 سطر
+
+المميزات:
+   • عرض اسم الجهاز والغرفة والأيقونة
+   • toggle switch للتشغيل/الإيقاف
+   • رسم حالات الخطأ (offline, timeout, etc.)
+   • loading spinner أثناء العملية
+   • bottom sheet للتفاصيل والحذف والتعديل
+   • animations سلسة
+
+───────────────────────────────────────────────────────────────────────────────
+
+📄 lib/features/pairing/pairing_screen.dart
+──────────────────────────────────────────
+المسار: c:\Users\3MK_JO\eva_smart\lib\features\pairing\pairing_screen.dart
+الدور: شاشة إضافة أجهزة جديدة
+الحجم: ~600+ سطر
+
+المميزات:
+   • Step-by-step wizard (3 خطوات)
+   • اختيار اسم وغرفة وأيقونة
+   • اكتشاف تلقائي بـ NetworkScanner
+   • عرض progress أثناء المسح
+   • إدخال بيانات الشبكة (SSID, Password)
+   • ربط الجهاز عبر AP mode
+
+───────────────────────────────────────────────────────────────────────────────
+
+📄 lib/features/voice/voice_screen.dart
+─────────────────────────────────────────
+المسار: c:\Users\3MK_JO\eva_smart\lib\features\voice\voice_screen.dart
+الدور: شاشة التحكم الصوتي
+الحجم: ~299+ سطر
+
+المميزات:
+   • mic orb مع pulse animation
+   • speech_to_text للاستماع
+   • flutter_tts للرد الصوتي
+   • استخراج الأمر وتنفيذه
+   • عرض النص المسموع والرد
+   • تسجيل الأوامر الصوتية في logs
+
+───────────────────────────────────────────────────────────────────────────────
+
+📄 lib/features/history/history_screen.dart
+──────────────────────────────────────────
+المسار: c:\Users\3MK_JO\eva_smart\lib\features\history\history_screen.dart
+الدور: عرض سجل الأوامر
+الحجم: ~45 سطر
+
+المميزات:
+   • قائمة الأوامر مع timestamps
+   • عرض اسم الجهاز والأمر
+   • رسالة "لا توجد سجلات" إذا كانت القائمة فارغة
+
+───────────────────────────────────────────────────────────────────────────────
+
+📄 lib/features/settings/settings_screen.dart
+────────────────────────────────────────────
+المسار: c:\Users\3MK_JO\eva_smart\lib\features\settings\settings_screen.dart
+الدور: إعدادات التطبيق
+الحجم: ~55 سطر
+
+المميزات:
+   • تفعيل/تعطيل التحديث التلقائي
+   • معلومات عن التطبيق (نسخة)
+   • صيغة بسيطة وسهلة
+
+═══════════════════════════════════════════════════════════════════════════════
+                              CONFIGURATION FILES
+═══════════════════════════════════════════════════════════════════════════════
+
+📄 pubspec.yaml
+────────────────
+المسار: c:\Users\3MK_JO\eva_smart\pubspec.yaml
+
+Dependencies:
+  • hive: ^2.2.3                  [Local database]
+  • hive_flutter: ^1.1.0          [Hive for Flutter]
+  • flutter_riverpod: ^2.3.6      [State management]
+  • uuid: any                     [UUID generation]
+  • http: ^0.13.6                 [HTTP requests]
+  • network_info_plus: any        [Network info]
+  • speech_to_text: any           [Voice recognition]
+  • flutter_tts: ^3.7.1           [Text-to-speech]
+  • google_fonts: ^4.0.3          [Custom fonts]
+  • flutter_animate: ^4.0.0       [Animations]
+
+Dev Dependencies:
+  • hive_generator: ^2.0.0        [Hive adapter generation]
+  • build_runner: ^2.4.6          [Code generation]
+
+───────────────────────────────────────────────────────────────────────────────
+
+📄 android/app/src/main/AndroidManifest.xml
+─────────────────────────────────────────────
+المسار: c:\Users\3MK_JO\eva_smart\android\app\src\main\AndroidManifest.xml
+
+الـ Permissions المضافة:
+  • INTERNET                    [لـ API calls]
+  • RECORD_AUDIO                [لـ voice recognition]
+  • BLUETOOTH                   [للأجهزة]
+  • ACCESS_WIFI_STATE           [لاكتشاف الأجهزة]
+  • CHANGE_WIFI_STATE           [لتغيير الشبكة]
+
+التهيئة:
+  • android:usesCleartextTraffic="true" [لـ HTTP غير المشفر]
+
+───────────────────────────────────────────────────────────────────────────────
+
+📄 ios/Runner/Info.plist
+─────────────────────────
+المسار: c:\Users\3MK_JO\eva_smart\ios\Runner\Info.plist
+
+الـ Permissions المضافة:
+  • NSMicrophoneUsageDescription
+    "التطبيق يحتاج الوصول للميكروفون لأوامر الصوت"
+  
+  • NSLocalNetworkUsageDescription
+    "التطبيق يبحث عن الأجهزة على الشبكة المحلية"
+
+═══════════════════════════════════════════════════════════════════════════════
+                              KEY FEATURES EXPLAINED
+═══════════════════════════════════════════════════════════════════════════════
+
+1. DEVICE DISCOVERY (اكتشاف الأجهزة)
+───────────────────────────────────────
+  • NetworkScanner يكتشف جميع أجهزة Tasmota على الشبكة
+  • يبدأ من subnet الموبايل نفسه
+  • يمسح IPs من .1 إلى .254 بـ 30 concurrent requests
+  • كل جهاز يتم طلب /cm?cmnd=Status%200 عليه
+  • إذا رد بـ 200، يتم استخراج البيانات (name, firmware, power state)
+
+2. DEVICE CONTROL (التحكم بالأجهزة)
+──────────────────────────────────────
+  • تطبيق toggle switch على بطاقة الجهاز
+  • TasmotaApi.setPower(ip, newState)
+  • في حالة النجاح: تحديث Hive وإضافة log
+  • في حالة الفشل: حفظ الخطأ في DeviceState.errors
+
+3. VOICE CONTROL (التحكم الصوتي)
+─────────────────────────────────────
+  • المستخدم يضغط الميكروفون
+  • speech_to_text يستمع وينقل الكلام لنص
+  • VoiceMatcher.extractAction(text) → استخراج الفعل
+  • VoiceMatcher.findDevices(text, devices) → البحث عن الأجهزة
+  • التنفيذ ثم الرد باستخدام flutter_tts
+
+4. LOCAL STORAGE (التخزين المحلي)
+──────────────────────────────────────
+  • Hive يخزن قائمة الأجهزة و سجل الأوامر
+  • DeviceAdapter و CommandLogAdapter generated بـ hive_generator
+  • البيانات محفوظة حتى بعد إغلاق التطبيق
+  • HiveService توفر واجهة موحدة للوصول
+
+5. STATE MANAGEMENT (إدارة الحالة)
+────────────────────────────────────
+  • Riverpod لإدارة حالة الأجهزة والسجلات
+  • DevicesNotifier يحتفظ بـ:
+    - قائمة الأجهزة
+    - خرائط الأخطاء (بـ deviceId)
+    - مجموعة الـ loading (IDs أثناء العملية)
+    - flag التحديث التلقائي
+  • auto-refresh كل 30 ثانية بـ Timer
+
+═══════════════════════════════════════════════════════════════════════════════
+                              HOW TO BUILD & RUN
+═══════════════════════════════════════════════════════════════════════════════
+
+1. تثبيت الـ dependencies:
+   cd c:\Users\3MK_JO\eva_smart
+   flutter pub get
+
+2. توليد Hive adapters:
+   flutter pub run build_runner build
+
+3. تشغيل على جهاز/محاكي:
+   flutter run
+
+4. Build APK للـ Android:
+   flutter build apk --release
+
+═══════════════════════════════════════════════════════════════════════════════
+                              IMPORTANT NOTES
+═══════════════════════════════════════════════════════════════════════════════
+
+✓ كل جهاز يجب أن يكون running Tasmota firmware
+✓ الموبايل والأجهزة يجب أن تكون على نفس الشبكة المحلية
+✓ HTTP بدون SSL يجب أن يكون مفعل (cleartext traffic)
+✓ الأوامر الصوتية تدعم العربية والإنجليزية
+✓ المتصفح يحتاج لـ permissions: microphone, network access
+✓ Hive يحتاج Adapters تم توليدها بـ build_runner
+✓ الـ theme يتابع الـ system dark mode تلقائياً
+
+═══════════════════════════════════════════════════════════════════════════════
+                           END OF DOCUMENTATION
+═══════════════════════════════════════════════════════════════════════════════

@@ -1,0 +1,564 @@
+{
+  "@@locale": "en",
+
+  "appTitle": "EVA Smart",
+
+  "navHome": "Home",
+  "navAdd": "Add",
+  "navVoice": "Voice",
+  "navHistory": "History",
+  "navSettings": "Settings",
+  "navRooms": "Rooms",
+  "navScenes": "Scenes",
+  "navSchedules": "Schedule",
+  "notifClearAll": "Clear All",
+  "notifEmpty": "No notifications yet",
+
+  "save": "Save",
+  "cancel": "Cancel",
+  "delete": "Delete",
+  "edit": "Edit",
+  "add": "Add",
+  "rename": "Rename",
+  "close": "Close",
+
+  "deviceOn": "On",
+  "deviceOff": "Off",
+
+  "greeting": "Hello 👋",
+  "floorPlanTooltip": "Floor Plan",
+  "manageRoomsTooltip": "Manage Rooms",
+  "allRoomsFilter": "All",
+  "unassignedFilter": "📦 No Room",
+  "quickScenes": "QUICK SCENES",
+  "viewAll": "View All →",
+  "networkConnected": "Network connected",
+  "onlineCount": "{count} On",
+  "@onlineCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "deviceTotalCount": "/ {count} devices",
+  "@deviceTotalCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "devicesSection": "DEVICES",
+  "noDevicesYet": "No devices yet",
+  "addDeviceHint": "Tap Add to pair your devices",
+  "addDevice": "Add Device",
+  "allDevicesAssigned": "All devices are assigned to rooms",
+  "noDevicesInFilter": "No devices match this filter",
+  "noDevicesInRoom": "No devices in {roomName}",
+  "@noDevicesInRoom": {
+    "placeholders": {
+      "roomName": { "type": "String" }
+    }
+  },
+  "executingShort": "Running...",
+  "tapToRun": "Tap to run",
+  "nothingToExecute": "Nothing to execute",
+  "scenePartialResult": "{success} ok · {failed} failed",
+  "@scenePartialResult": {
+    "placeholders": {
+      "success": { "type": "int" },
+      "failed": { "type": "int" }
+    }
+  },
+  "sceneExecuted": "\"{name}\" executed ✓",
+  "@sceneExecuted": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+
+  "roomsTitle": "Rooms",
+  "roomsSubtitle": "{rooms} rooms · {devices} devices",
+  "@roomsSubtitle": {
+    "placeholders": {
+      "rooms": { "type": "int" },
+      "devices": { "type": "int" }
+    }
+  },
+  "addRoom": "New Room",
+  "editRoom": "Edit Room",
+  "deleteRoom": "Delete Room",
+  "openRoom": "Open Room",
+  "confirmDeleteRoom": "Delete \"{name}\"?",
+  "@confirmDeleteRoom": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "willUnassignDevices": "Will unassign {count} device(s)",
+  "@willUnassignDevices": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "turnAllOff": "Turn All Off",
+  "turnOffAll": "Turn Off All ({count} on)",
+  "@turnOffAll": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "roomDeviceCount": "{count} devices",
+  "@roomDeviceCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "onCountBadge": "{count} on",
+  "@onCountBadge": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "devicesSubtitle": "{devices} devices · {on} on",
+  "@devicesSubtitle": {
+    "placeholders": {
+      "devices": { "type": "int" },
+      "on": { "type": "int" }
+    }
+  },
+  "noRoom": "No Room",
+  "unassignedSection": "Unassigned",
+  "dragHint": "Long-press a device and drop it on a room",
+  "dragToAssign": "Drag to assign room",
+  "assignRoom": "Assign",
+  "moveToAnotherRoom": "Move to Another Room",
+  "removeFromRoom": "Remove from Room",
+  "moveDeviceTo": "Move \"{name}\" to",
+  "@moveDeviceTo": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "deviceMovedTo": "\"{device}\" moved to {room}",
+  "@deviceMovedTo": {
+    "placeholders": {
+      "device": { "type": "String" },
+      "room": { "type": "String" }
+    }
+  },
+  "allDevicesTurnedOff": "All devices in {room} turned off",
+  "@allDevicesTurnedOff": {
+    "placeholders": {
+      "room": { "type": "String" }
+    }
+  },
+  "noRoomsYet": "No rooms yet",
+  "addRoomHint": "Add a room to organize your devices",
+  "noDevicesInThisRoom": "No devices in this room",
+  "roomNameLabel": "Room Name",
+  "roomNameHint": "e.g. Bedroom",
+  "iconLabel": "Icon",
+  "colorLabel": "Color",
+  "saveChanges": "Save Changes",
+  "createRoom": "Create Room",
+
+  "scenesTitle": "Scenes",
+  "scenesSubtitle": "{custom} custom · {builtin} ready",
+  "@scenesSubtitle": {
+    "placeholders": {
+      "custom": { "type": "int" },
+      "builtin": { "type": "int" }
+    }
+  },
+  "addScene": "New Scene",
+  "editScene": "Edit Scene",
+  "deleteScene": "Delete Scene",
+  "confirmDeleteScene": "Delete \"{name}\"?",
+  "@confirmDeleteScene": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "cannotUndo": "This action cannot be undone",
+  "runScene": "Run",
+  "runningScene": "Running...",
+  "builtInBadge": "Ready",
+  "builtInSection": "Ready Scenes",
+  "noScenesYet": "No scenes yet",
+  "addSceneHint": "Tap + to create a custom scene",
+  "scenesDeviceCount": "{count} devices",
+  "@scenesDeviceCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "sceneSleepSubtitle": "Turn off all devices",
+  "sceneMorningSubtitle": "Activate bedroom & kitchen",
+  "sceneCinemaSubtitle": "Dim the lights",
+  "sceneLeavingSubtitle": "Turn everything off",
+  "sceneAutoSubtitle": "Automated scene",
+  "sceneNameLabel": "Scene Name",
+  "sceneNameHint": "e.g. Relaxation Time",
+  "deviceActionsLabel": "Device Actions",
+  "deviceActionsHint": "Choose what happens to each device when the scene runs",
+  "devicesSelectedCount": "{count} devices selected",
+  "@devicesSelectedCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "noDevicesAdded": "No devices added",
+  "scenePreviewLabel": "Preview",
+  "sceneNameRequired": "Please enter a scene name",
+  "saveScene": "Save Scene",
+  "actionOff": "Off",
+  "actionOn": "On",
+
+  "floorPlanTitle": "Floor Plan",
+  "floorPlanEmpty": "Add rooms to view the floor plan",
+  "floorPlanEmptyTitle": "No Rooms to Display",
+  "floorPlanEmptySubtitle": "Add rooms from the Rooms screen\nto see your floor plan here",
+  "goToRooms": "Manage Rooms",
+  "liveIndicator": "Live",
+  "devicesOnLegend": "Devices On",
+  "devicesOffLegend": "Devices Off",
+  "pinchZoomHint": "Pinch · Zoom · Pan",
+  "floorPlanHeaderSubtitle": "{rooms} rooms · {on} on / {total} devices",
+  "@floorPlanHeaderSubtitle": {
+    "placeholders": {
+      "rooms": { "type": "int" },
+      "on": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+
+  "settingsTitle": "Settings",
+  "generalSection": "General",
+  "autoRefreshLabel": "Auto-refresh device status",
+  "languageLabel": "Language",
+  "arabicOption": "العربية",
+  "englishOption": "English",
+  "aboutSection": "About",
+  "aboutText": "EVA Smart v1.0\n\nDeveloped with EVA Team for Graduation project.",
+  "aboutDevText": "Developed with EVA Team for Graduation project.",
+
+  "turnOn": "Turn On",
+  "turnOff": "Turn Off",
+  "renameDevice": "Rename Device",
+  "deleteDevice": "Delete",
+
+  "favoritesSection": "FAVORITES",
+  "noFavorites": "No favorites yet",
+  "addFavoritesHint": "Tap ★ on a device card to add here",
+  "totalDevicesLabel": "Total",
+  "onlineDevicesLabel": "Online",
+  "offlineDevicesLabel": "Offline",
+  "lastSeenLabel": "Last seen",
+  "neverSeen": "Never",
+  "refreshLabel": "Refresh",
+  "recentActivitySection": "RECENT ACTIVITY",
+  "noRecentActivity": "No activity yet",
+  "viewGridTooltip": "Grid",
+  "viewListTooltip": "List",
+  "addedToFavorites": "Added to favorites",
+  "removedFromFavorites": "Removed from favorites",
+  "refreshedMessage": "Devices refreshed",
+
+  "voiceTitle": "Voice Assistant",
+  "voiceReadyHint": "Say \"Hi EVA\" to wake up",
+  "voiceTapHint": "or tap to speak",
+  "voiceListeningHint": "Listening… speak now",
+  "voiceProcessingHint": "Processing…",
+  "voiceSpeakingHint": "EVA is speaking",
+  "voiceStatusReady": "Ready",
+  "voiceStatusListening": "Listening",
+  "voiceStatusProcessing": "Processing",
+  "voiceStatusSpeaking": "Speaking",
+  "voiceYouLabel": "YOU",
+  "voiceEvaLabel": "EVA",
+  "voiceNoMic": "Microphone unavailable",
+  "voiceSuggestTurnOnAll": "Turn on all",
+  "voiceSuggestTurnOffAll": "Turn off all",
+  "voiceSuggestWhatsOn": "What's on?",
+  "voiceSuggestSleep": "Sleep mode",
+  "voiceSuggestCinema": "Cinema",
+  "voiceSuggestMorning": "Good morning",
+
+  "profileSection": "Profile",
+  "userNameLabel": "Your Name",
+  "userNameHint": "e.g. Ahmad",
+  "editProfile": "Edit name",
+  "appearanceSection": "Appearance",
+  "darkModeLabel": "Dark Mode",
+  "notificationsSection": "Notifications",
+  "notificationsToggle": "Enable Notifications",
+  "fcmTokenSection": "Push Token",
+  "fcmTokenCopied": "Token copied",
+  "firebaseNotConfigured": "Add google-services.json to enable push notifications",
+  "dangerSection": "Data",
+  "resetAppData": "Reset App Data",
+  "resetAppConfirm": "Reset all app data?",
+  "resetAppWarning": "This will delete all devices, rooms, scenes, and logs.",
+  "resetConfirmButton": "Reset",
+  "resetSuccessMessage": "App data cleared",
+
+  "schedulesTitle": "Automations",
+  "schedulesSubtitle": "{active} active · {total} total",
+  "@schedulesSubtitle": {
+    "placeholders": {
+      "active": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+  "schedulesTooltip": "Automations",
+  "noSchedulesYet": "No automations yet",
+  "noSchedulesHint": "Tap + to schedule devices, scenes, or rooms",
+  "noActiveSchedules": "No active automations",
+  "addSchedule": "New Automation",
+  "createSchedule": "Create Automation",
+  "editSchedule": "Edit Automation",
+  "deleteSchedule": "Delete Automation",
+  "confirmDeleteSchedule": "Delete \"{name}\"?",
+  "@confirmDeleteSchedule": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "scheduleEnabled": "Automation enabled",
+  "scheduleDisabled": "Automation disabled",
+  "scheduleActiveTab": "Active",
+  "scheduleAllTab": "All",
+  "scheduleNextRunLabel": "Next run",
+  "scheduleLastRunLabel": "Last run",
+  "scheduleNeverRan": "Never ran",
+  "scheduleNameLabel": "Name",
+  "scheduleNameHint": "e.g. Night lights off",
+  "scheduleNameRequired": "Enter a name",
+  "scheduleTargetTypeLabel": "Controls",
+  "scheduleTypeDevice": "Device",
+  "scheduleTypeScene": "Scene",
+  "scheduleTypeRoom": "Room",
+  "scheduleTargetLabel": "Select target",
+  "scheduleNoTargets": "No items available",
+  "scheduleActionLabel": "Action",
+  "scheduleActionOn": "Turn On",
+  "scheduleActionOff": "Turn Off",
+  "scheduleRepeatLabel": "Repeat",
+  "scheduleRepeatOnce": "Once",
+  "scheduleRepeatDaily": "Daily",
+  "scheduleRepeatWeekly": "Weekly",
+  "scheduleRepeatCountdown": "Countdown",
+  "scheduleTimeLabel": "Time",
+  "scheduleDateLabel": "Date",
+  "scheduleWeekdaysLabel": "Days",
+  "scheduleCountdownLabel": "Turn off after",
+  "scheduleCountdownMinutes": "{n} min",
+  "@scheduleCountdownMinutes": {
+    "placeholders": {
+      "n": { "type": "int" }
+    }
+  },
+  "scheduleSunTriggerLabel": "Use sun-based time",
+  "scheduleSunrise": "Sunrise",
+  "scheduleSunset": "Sunset",
+  "scheduleSunOffsetLabel": "Offset (minutes)",
+  "scheduleTimeModeFixed": "Fixed time",
+  "scheduleTimeSun": "Sun event",
+  "scheduleCreated": "Automation created",
+  "scheduleUpdated": "Automation updated",
+  "saveSchedule": "Save",
+  "scheduleCountdownActive": "Active · {m}m left",
+  "@scheduleCountdownActive": {
+    "placeholders": {
+      "m": { "type": "int" }
+    }
+  },
+  "scheduleRepeatDesc": "{repeat} · {time}",
+  "@scheduleRepeatDesc": {
+    "placeholders": {
+      "repeat": { "type": "String" },
+      "time": { "type": "String" }
+    }
+  },
+  "tapForDetails": "Tap for details",
+  "tapToOpen": "Tap to open",
+  "addToFavorites": "Add to favorites",
+  "removeFromFavorites": "Remove from favorites",
+  "errorLabel": "Error",
+
+  "pairingTitle": "Add Device",
+  "pairingSubtitle": "Add your smart devices and take full control",
+  "pairingFirstTimeTitle": "First Time Setup",
+  "pairingFirstTimeSub": "Connect EVA Smart to WiFi for the first time",
+  "pairingAddDeviceTitle": "Add Device",
+  "pairingAddDeviceSub": "Auto-discover Tasmota devices on your network",
+  "pairingSameWifiHint": "All devices must be on the same WiFi network",
+  "pairingScanTitle": "Searching for Devices",
+  "pairingScanSub": "Scanning your local network for Tasmota devices",
+  "pairingScanInProgress": "Scanning...",
+  "pairingScanScanned": "Scanned {scanned} of {total}",
+  "@pairingScanScanned": {
+    "placeholders": {
+      "scanned": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+  "pairingManualEntry": "Manual Entry",
+  "pairingNoDeviceTitle": "No Devices Found",
+  "pairingNoDeviceSub": "Make sure the device is on and broadcasting tasmota-XXXX",
+  "pairingScanAgain": "Scan Again",
+  "pairingSelectTitle": "Select Device",
+  "pairingSelectSub": "Found {count} device(s)",
+  "@pairingSelectSub": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "pairingTapToConnect": "Tap to connect",
+  "pairingConnecting": "Connecting...",
+  "pairingConnectingTitle": "Connecting to Device",
+  "pairingConfiguring": "Configuring...",
+  "pairingConfiguringTitle": "Configuring Device",
+  "pairingManualTitle": "Manual Connection",
+  "pairingManualSub": "Auto-connect failed\nConnect to {ssid} from WiFi settings",
+  "@pairingManualSub": {
+    "placeholders": {
+      "ssid": { "type": "String" }
+    }
+  },
+  "pairingStep1": "Open WiFi Settings",
+  "pairingStep2": "Connect to {ssid}",
+  "@pairingStep2": {
+    "placeholders": {
+      "ssid": { "type": "String" }
+    }
+  },
+  "pairingStep3": "Password: empty (no password required)",
+  "pairingStep4": "Return to the app and tap Confirm",
+  "pairingOpenWifi": "Open WiFi Settings",
+  "pairingConfirmedBtn": "Connected ✓ Confirm",
+  "pairingEnterInfoTitle": "Device Details",
+  "pairingEnterInfoSub": "Enter device information to complete pairing",
+  "pairingDeviceNameLabel": "Device Name",
+  "pairingDeviceNameHint": "e.g. Living Room Light",
+  "pairingSsidLabel": "Network Name (SSID)",
+  "pairingSsidHint": "Your WiFi network name",
+  "pairingPasswordLabel": "Network Password",
+  "pairingPasswordHint": "WiFi password",
+  "pairingRoomLabel": "Room",
+  "pairingIconLabel": "Icon",
+  "pairingConfigureBtn": "Connect Device",
+  "pairingSsidRequired": "Network name is required!",
+  "pairingDoneTitle": "Paired Successfully! 🎉",
+  "pairingDoneSub": "{name} has been added to your smart home",
+  "@pairingDoneSub": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "pairingDeviceWillAppear": "Device will appear on the dashboard once connected",
+  "pairingAddAnother": "Add Another Device",
+  "pairingGoHome": "Go to Home",
+  "pairingAddScreenTitle": "Add Device",
+  "pairingDiscoveredDevices": "Discovered Devices",
+  "pairingNoDevicesFound": "No devices found",
+  "pairingNoDevicesFoundSub": "Make sure the device is on the same WiFi network",
+  "pairingDeviceKeyLabel": "Device Key",
+  "pairingDeviceKeyHint": "Key from initial setup",
+  "pairingAddBtn": "Add Device ✓",
+  "pairingConnectedBadge": "Connected",
+  "pairingSelectHint": "Select",
+  "pairingAddSuccess": "Device added successfully! 🎉",
+  "pairingManualDialogTitle": "Connect to Network Manually",
+  "pairingManualDialogBody": "Auto-connect failed\nManually connect to network:",
+  "pairingManualDialogReturn": "Then return to the app and tap Continue",
+  "pairingOpenSettings": "Open Settings",
+  "pairingContinue": "Continue",
+  "pairingWifiRequired": "You must connect to \"{ssid}\" first",
+  "@pairingWifiRequired": {
+    "placeholders": {
+      "ssid": { "type": "String" }
+    }
+  },
+  "pairingRoomLiving": "Living Room",
+  "pairingRoomBedroom": "Bedroom",
+  "pairingRoomKitchen": "Kitchen",
+  "pairingRoomBathroom": "Bathroom",
+  "pairingRoomKids": "Kids Room",
+
+  "historyTitle": "Command Log",
+  "historyEmpty": "No records yet.",
+  "historyViaVoice": "{action} via Voice",
+  "@historyViaVoice": {
+    "placeholders": {
+      "action": { "type": "String" }
+    }
+  },
+  "historyManually": "{action} manually",
+  "@historyManually": {
+    "placeholders": {
+      "action": { "type": "String" }
+    }
+  },
+
+  "statsDevices": "Devices",
+  "statsScenes": "Scenes",
+  "statsSchedules": "Schedules",
+
+  "splashTagline": "SMART HOME ECOSYSTEM",
+
+  "scheduleToday": "Today",
+  "scheduleTomorrow": "Tomorrow",
+  "scheduleAm": "AM",
+  "schedulePm": "PM",
+  "scheduleMinuteAbbr": "min",
+  "scheduleMinuteUnit": "min",
+  "scheduleEnableToggle": "Enable Automation",
+  "scheduleSelectWeekday": "Select at least one day",
+  "scheduleCountdownRange": "1 min — 4 hours",
+
+  "greetingMorning": "Good morning,",
+  "greetingAfternoon": "Good afternoon,",
+  "greetingEvening": "Good evening,",
+  "dashboardConnected": "HOME · CONNECTED",
+  "view3D": "3D",
+  "roomStatusOff": "OFF",
+  "noDevicesConnected": "No devices connected",
+  "devicesActiveCount": "{active}/{total} active",
+  "@devicesActiveCount": {
+    "placeholders": {
+      "active": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+  "camerasSection": "Cameras",
+  "camerasSubtitleAr": "الكاميرات المباشرة",
+  "newLabel": "New",
+  "onlineLabel": "ONLINE",
+  "homeCalm": "The home is calm.",
+  "devicesWorkingNow": "active",
+  "allSystemsNominal": "All systems nominal.",
+  "talkToEva": "Talk to EVA",
+  "metricInside": "INSIDE",
+  "metricOutside": "OUTSIDE",
+  "metricAir": "AIR",
+  "metricAirExcellent": "Excellent",
+  "sceneTapActivate": "Tap to activate",
+  "sceneOnTapDeactivate": "ON · Tap to deactivate",
+
+  "devicePlural": "{count, plural, one{device} other{devices}}",
+  "@devicePlural": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "cameraNoSignal": "NO SIGNAL",
+  "cameraTapToConnect": "Tap to connect",
+  "cameraFrontDoor": "Front Door",
+  "cameraLivingRoom": "Living Room",
+  "cameraGarage": "Garage",
+  "cameraGarden": "Garden",
+
+  "sceneSleepName": "Sleep Mode",
+  "sceneMorningName": "Good Morning",
+  "sceneCinemaName": "Cinema Mode",
+  "sceneLeavingName": "Leave Home"
+}
