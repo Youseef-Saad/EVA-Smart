@@ -6,38 +6,39 @@
 ![Hive](https://img.shields.io/badge/Hive-Local%20DB-F6A623?style=flat)
 ![Riverpod](https://img.shields.io/badge/Riverpod-State%20Management-00B4D8?style=flat)
 
-EVA Smart is a Flutter-based smart home automation app built as a graduation project. It lets you control relay-based devices (lights, fans, appliances) over your local Wi-Fi network using ESP8266 modules flashed with Tasmota firmware. No cloud dependency — everything runs locally on your router.
+![EVA Smart app](screenshots/cover.png)
 
----
+EVA Smart is a Flutter-based smart home automation app built as a graduation project. It lets you control relay-based devices (lights, fans, appliances) over your local Wi-Fi network using ESP8266 modules flashed with Tasmota firmware. No cloud dependency, everything runs locally on your router.
 
-## Table of Contents
+## Highlights
 
-1. [Project Overview](#project-overview)
-2. [Architecture](#architecture)
-3. [Hardware](#hardware)
-4. [Features](#features)
-5. [Pairing Flow](#pairing-flow)
-6. [Voice Assistant](#voice-assistant)
-7. [Device Control](#device-control)
-8. [Project Structure](#project-structure)
-9. [Setup & Installation](#setup--installation)
-10. [Team](#team)
+- Custom Tasmota Rules layer that translates Power commands into serial bytes for a UART-controlled relay board, including checksum calculation and debug-log suppression.
+- Fully offline voice pipeline: Porcupine wake word, Vosk speech recognition, and a bilingual Arabic/English intent matcher with a room-alias system that absorbs recognition errors.
+- Device pairing wizard that configures a fresh ESP-01 end to end over its own access point, then rediscovers it on the home network by MAC address.
+- Local-first architecture: Hive persistence and Riverpod state management, with no backend and no cloud dependency.
 
----
+## Screenshots
 
-## Project Overview
+| Screen | Preview |
+|---|---|
+| Dashboard | ![Dashboard](screenshots/dashboard.png) |
+| Voice Assistant | ![Voice Assistant](screenshots/voice.png) |
+| Devices | ![Devices](screenshots/devices.png) |
+| Automations | ![Automations](screenshots/schedule.png) |
+| Scenes | ![Scenes](screenshots/scenes.png) |
 
-The idea is simple — you take a regular light switch or appliance, wire it through a relay board, flash an ESP8266 with Tasmota, connect it to your home Wi-Fi, and then control everything from your phone through the EVA Smart app.
+## Results
 
-The app supports:
-- Multiple devices and rooms
-- A voice assistant (EVA) that understands Arabic and English
-- Scenes (like "cinema mode" or "good night")
-- Scheduled automation (turn on/off after X minutes, hours, etc.)
-- A 3D floor plan view of your home
-- Firebase push notifications
+Validated on a physical house prototype:
 
----
+- All 6 project objectives achieved (100%).
+- Bilingual voice assistant reached 94% average recognition accuracy across Arabic and English commands using the "Hi EVA" wake word.
+- The local architecture measured consistently lower latency than cloud-based assistants across device toggling, scene activation and voice commands.
+
+## Documentation
+
+- [Project poster (PDF)](docs/EVA-Poster.pdf)
+- [Full documentation (PDF)](docs/EVA-Documentation.pdf)
 
 ## Architecture
 
@@ -351,13 +352,12 @@ Graduation Project — Academic Year 2025/2026
 | Name | Role |
 |---|---|
 | Youseef Saad Osman | Flutter Developer / Project Lead |
-| Ahmed Anwer Fahmy | Hardware & Firmware Integration |
-| Ahmed Mohamed Abdelghafar | Backend & Networking |
-| Khaled Mahmoud Mosbah | UI/UX Design |
-| Anas Mashout Shaaban | Testing & Documentation |
+| Ahmed A F | Hardware & Firmware Integration |
+| Ahmed M A | Backend & Networking |
+| Khaled M M | UI/UX Design |
+| Anas M S | Testing & Documentation |
 
-**Supervisor:** Dr. Riham Moharam
+**Supervisor:** Dr. R M
 
 ---
 
-> Built with Flutter 💙 — Powered by Tasmota 🔌 — Controlled by EVA 🤖
