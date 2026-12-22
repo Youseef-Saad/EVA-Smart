@@ -35,7 +35,6 @@ Validated on a physical house prototype:
 
 - All 6 project objectives achieved (100%).
 - Bilingual voice assistant reached 94% average recognition accuracy across Arabic and English commands using the "Hi EVA" wake word.
-- The local architecture measured consistently lower latency than cloud-based assistants across device toggling, scene activation and voice commands.
 
 ## Documentation
 
@@ -163,7 +162,7 @@ Each physical ESP8266 device can control up to 4 channels. In the app, each chan
 - **Scheduled automation** — schedule any device to turn on or off after a delay (seconds, minutes, hours)
 - **Voice assistant (EVA)** — Arabic + English voice control with offline wake word detection ("Hi EVA") via Porcupine
 - **Offline speech recognition** — uses Vosk for on-device STT, no internet required for voice commands
-- **3D floor plan** — interactive visual floor plan with room cards that reflect live device states
+- **Floor plan view** — painted floor plan with room cards that reflect live device states
 - **Auto-discovery** — subnet scan to find Tasmota devices on the network automatically
 - **Push notifications** — Firebase Cloud Messaging for remote alerts
 - **Command history** — full log of every command sent with timestamps
