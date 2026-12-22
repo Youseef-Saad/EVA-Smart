@@ -21,16 +21,14 @@ EVA Smart is a Flutter-based smart home automation app built as a graduation pro
 
 <table>
   <tr>
-    <td align="center" width="33%"><img src="screenshots/dashboard.png" width="230"><br><sub>Dashboard</sub></td>
-    <td align="center" width="33%"><img src="screenshots/voice.png" width="230"><br><sub>Voice Assistant</sub></td>
-    <td align="center" width="33%"><img src="screenshots/devices.png" width="230"><br><sub>Devices</sub></td>
-  </tr>
-  <tr>
-    <td align="center" width="33%"><img src="screenshots/schedule.png" width="230"><br><sub>Automations</sub></td>
-    <td align="center" width="33%"><img src="screenshots/scenes.png" width="230"><br><sub>Scenes</sub></td>
-    <td align="center" width="33%"></td>
+    <td align="center"><img src="screenshots/dashboard.png" height="300"><br><sub>Dashboard</sub></td>
+    <td align="center"><img src="screenshots/voice.png" height="300"><br><sub>Voice Assistant</sub></td>
+    <td align="center"><img src="screenshots/devices.png" height="300"><br><sub>Devices</sub></td>
+    <td align="center"><img src="screenshots/schedule.png" height="300"><br><sub>Automations</sub></td>
+    <td align="center"><img src="screenshots/scenes.png" height="300"><br><sub>Scenes</sub></td>
   </tr>
 </table>
+
 ## Results
 
 Validated on a physical house prototype:
