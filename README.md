@@ -41,14 +41,14 @@ The app supports:
 
 ## Architecture
 
-```
-Flutter (UI)
-    ↓
-Riverpod (State Management)
-    ↓
-Hive (Local Persistence)
-    ↓
-HTTP (EvaApi) → Tasmota Device (ESP8266 on local Wi-Fi)
+```mermaid
+flowchart TD
+    UI[Flutter UI] --> RP[Riverpod State]
+    RP --> HV[Hive Local DB]
+    RP --> API[EvaApi]
+    API -->|HTTP cm?cmnd=| ESP[ESP8266 with Tasmota]
+    ESP -->|UART serial| RELAY[LC-Tech 4CH Relay Board]
+    RELAY --> DEV[Lights, Fans, Appliances]
 ```
 
 ### State Management — Riverpod
