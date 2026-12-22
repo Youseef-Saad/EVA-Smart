@@ -6,7 +6,7 @@
 ![Hive](https://img.shields.io/badge/Hive-Local%20DB-F6A623?style=flat)
 ![Riverpod](https://img.shields.io/badge/Riverpod-State%20Management-00B4D8?style=flat)
 
-![EVA Smart app](screenshots/cover.png)
+![EVA Smart app](screenshots/image.png)
 
 EVA Smart is a Flutter-based smart home automation app built as a graduation project. It lets you control relay-based devices (lights, fans, appliances) over your local Wi-Fi network using ESP8266 modules flashed with Tasmota firmware. No cloud dependency, everything runs locally on your router.
 
@@ -19,14 +19,18 @@ EVA Smart is a Flutter-based smart home automation app built as a graduation pro
 
 ## Screenshots
 
-| Screen | Preview |
-|---|---|
-| Dashboard | ![Dashboard](screenshots/dashboard.png) |
-| Voice Assistant | ![Voice Assistant](screenshots/voice.png) |
-| Devices | ![Devices](screenshots/devices.png) |
-| Automations | ![Automations](screenshots/schedule.png) |
-| Scenes | ![Scenes](screenshots/scenes.png) |
-
+<table>
+  <tr>
+    <td align="center" width="33%"><img src="screenshots/dashboard.png" width="230"><br><sub>Dashboard</sub></td>
+    <td align="center" width="33%"><img src="screenshots/voice.png" width="230"><br><sub>Voice Assistant</sub></td>
+    <td align="center" width="33%"><img src="screenshots/devices.png" width="230"><br><sub>Devices</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="33%"><img src="screenshots/schedule.png" width="230"><br><sub>Automations</sub></td>
+    <td align="center" width="33%"><img src="screenshots/scenes.png" width="230"><br><sub>Scenes</sub></td>
+    <td align="center" width="33%"></td>
+  </tr>
+</table>
 ## Results
 
 Validated on a physical house prototype:
@@ -37,8 +41,8 @@ Validated on a physical house prototype:
 
 ## Documentation
 
-- [Project poster (PDF)](docs/EVA-Poster.pdf)
-- [Full documentation (PDF)](docs/EVA-Documentation.pdf)
+- [Project poster (PDF)](docs/EVA_Poster.pdf)
+- [Full documentation (PDF)](docs/EVA_Smart_Doc.pdf)
 
 ## Architecture
 
