@@ -1,2 +1,5 @@
-# Auto detect text files and perform LF normalization
-* text=auto
+ios/** linguist-vendored
+linux/** linguist-vendored
+macos/** linguist-vendored
+web/** linguist-vendored
+windows/** linguist-vendored
